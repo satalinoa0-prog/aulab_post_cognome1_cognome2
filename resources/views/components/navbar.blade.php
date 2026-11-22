@@ -1,4 +1,4 @@
-<nav class="navbar md:navbar-expand bg-1">
+<<nav class="navbar md:navbar-expand bg-1">
   <div class="container-fluid">
     <a class="navbar-brand" href="#">Navbar</a>
     <button class="btn-icon navbar-toggler" type="button" data-bs-toggle="drawer" data-bs-target="#navbarDrawer" aria-controls="navbarDrawer" aria-expanded="false" aria-label="Toggle navigation">
@@ -11,7 +11,7 @@
       </div>
       <div class="drawer-body mb-2 md:mb-0">
         <ul class="nav navbar-nav me-auto">
-          
+
           <!-- Home -->
           <li class="nav-item">
             <a class="nav-link active" aria-current="page" href="{{ route('homepage') }}">Home</a>
@@ -20,29 +20,32 @@
           <!-- Autenticazione: Utente Loggato -->
           @auth
             <li class="nav-item dropdown">
-                <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                    Ciao {{ Auth::user()->name }}
-                </a>
-                <ul class="dropdown-menu">
-                    <li>
-                        <a class="dropdown-item" href="#" onclick="event.preventDefault(); document.querySelector('#form-logout').submit();">Logout</a>
-                    </li>
-                </ul>
-                <form action="{{ route('logout') }}" method="POST" id="form-logout" class="d-none">
-                    @csrf
-                </form>
+              <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                Ciao {{ Auth::user()->name }}
+              </a>
+              <ul class="dropdown-menu">
+                <li>
+                  <a class="dropdown-item" href="{{ route('article.create') }}">Inserisci un articolo</a>[span_1](start_span)[span_1](end_span)
+                </li>
+                <li>
+                  <a class="dropdown-item" href="#" onclick="event.preventDefault(); document.querySelector('#form-logout').submit();">Logout</a>
+                </li>
+              </ul>
+              <form action="{{ route('logout') }}" method="POST" id="form-logout" class="d-none">
+                @csrf
+              </form>
             </li>
           @endauth
-    
+
           @guest
             <li class="nav-item dropdown">
-                <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                    Benvenuto Ospite
-                </a>
-                <ul class="dropdown-menu">
-                    <li><a class="dropdown-item" href="{{ route('register') }}">Registrati</a></li>
-                    <li><a class="dropdown-item" href="{{ route('login') }}">Accedi</a></li>
-                </ul>
+              <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                Benvenuto Ospite
+              </a>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="{{ route('register') }}">Registrati</a></li>
+                <li><a class="dropdown-item" href="{{ route('login') }}">Accedi</a></li>
+              </ul>
             </li>
           @endguest
 

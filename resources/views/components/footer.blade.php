@@ -3,3 +3,5 @@
         <p class="mb-0 text-muted">&copy; 2026 The Aulab Post. Tutti i diritti riservati.</p>
     </div>
 </footer>
+
+

@@ -1,4 +1,5 @@
 <x-layout>
+ @guest
     <div class="container-fluid p-5 bg-secondary-subtle text-center">
         <div class="row justify-content-center">
             <div class="col-12">
@@ -12,7 +13,7 @@
             <div class="col-12 col-md-8">
                 <form action="{{ route('login') }}" method="POST" class="card p-5 shadow">
                     @csrf
-                    
+
                     <div class="mb-3">
                         <label for="email" class="form-label">Email</label>
                         <input type="email" class="form-control" id="email" name="email" value="{{ old('email') }}">
@@ -37,4 +38,5 @@
             </div>
         </div>
     </div>
+@endguest
 </x-layout>

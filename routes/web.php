@@ -23,6 +23,15 @@ Route::middleware(['auth', 'admin'])->group(function () {
     Route::patch('/admin/set-admin/{user}', [AdminController::class, 'setAdmin'])->name('admin.setAdmin');
     Route::patch('/admin/set-revisor/{user}', [AdminController::class, 'setRevisor'])->name('admin.setRevisor');
     Route::patch('/admin/set-writer/{user}', [AdminController::class, 'setWriter'])->name('admin.setWriter');
+
+    // PAGINA 51 - GESTIONE TAG E CATEGORIE
+    Route::get('/admin/edit/tag/{tag}', [AdminController::class, 'editTag'])->name('admin.editTag');
+    Route::put('/admin/update/tag/{tag}', [AdminController::class, 'updateTag'])->name('admin.updateTag');
+    Route::delete('/admin/delete/tag/{tag}', [AdminController::class, 'deleteTag'])->name('admin.deleteTag');
+
+    Route::get('/admin/edit/category/{category}', [AdminController::class, 'editCategory'])->name('admin.editCategory');
+    Route::put('/admin/update/category/{category}', [AdminController::class, 'updateCategory'])->name('admin.updateCategory');
+    Route::delete('/admin/delete/category/{category}', [AdminController::class, 'deleteCategory'])->name('admin.deleteCategory');
 });
 
 // PAGINA 50 - GRUPPO WRITER

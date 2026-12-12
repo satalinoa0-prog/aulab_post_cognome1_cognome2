@@ -51,6 +51,21 @@
                     </div>
 
                     <div class="mb-3">
+                        <label class="form-label">Tag</label>
+                        @foreach ($tags as $tag)
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="tags[]" value="{{ $tag->id }}" id="tag{{ $tag->id }}">
+                                <label class="form-check-label" for="tag{{ $tag->id }}">
+                                    {{ $tag->name }}
+                                </label>
+                            </div>
+                        @endforeach
+                        @error('tags')
+                            <span class="text-danger">{{ $message }}</span>
+                        @enderror
+                    </div>
+
+                    <div class="mb-3">
                         <label for="body" class="form-label">Corpo del testo</label>
                         <textarea name="body" class="form-control" id="body" cols="30" rows="7">{{ old('body') }}</textarea>
                         @error('body')

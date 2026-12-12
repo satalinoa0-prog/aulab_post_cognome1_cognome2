@@ -41,4 +41,76 @@
             </div>
         </div>
     </div>
+
+    <div class="container my-5">
+        <div class="row justify-content-center">
+            <div class="col-12">
+                <h2>I tags</h2>
+                <table class="table table-striped border">
+                    <thead>
+                        <tr>
+                            <th scope="col">#</th>
+                            <th scope="col">Nome</th>
+                            <th scope="col">Aggiorna</th>
+                            <th scope="col">Cancella</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach ($tags as $tag)
+                            <tr>
+                                <th scope="row">{{ $tag->id }}</th>
+                                <td>{{ $tag->name }}</td>
+                                <td>
+                                    <a href="{{ route('admin.editTag', $tag) }}" class="btn btn-dark">Aggiorna</a>
+                                </td>
+                                <td>
+                                    <form action="{{ route('admin.deleteTag', $tag) }}" method="POST">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="btn btn-danger">Cancella</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="container my-5">
+        <div class="row justify-content-center">
+            <div class="col-12">
+                <h2>Le categorie</h2>
+                <table class="table table-striped border">
+                    <thead>
+                        <tr>
+                            <th scope="col">#</th>
+                            <th scope="col">Nome</th>
+                            <th scope="col">Aggiorna</th>
+                            <th scope="col">Cancella</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach ($categories as $category)
+                            <tr>
+                                <th scope="row">{{ $category->id }}</th>
+                                <td>{{ $category->name }}</td>
+                                <td>
+                                    <a href="{{ route('admin.editCategory', $category) }}" class="btn btn-dark">Aggiorna</a>
+                                </td>
+                                <td>
+                                    <form action="{{ route('admin.deleteCategory', $category) }}" method="POST">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="btn btn-danger">Cancella</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
 </x-layout>

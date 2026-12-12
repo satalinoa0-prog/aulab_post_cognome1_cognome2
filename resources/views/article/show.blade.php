@@ -19,6 +19,13 @@
                         <span>Nessuna categoria</span>
                     @endif
                 </p>
+                <p class="text-center">Tag:
+                    @forelse ($article->tags as $tag)
+                        <span class="badge bg-secondary">{{ $tag->name }}</span>
+                    @empty
+                        <span>Nessun tag</span>
+                    @endforelse
+                </p>
                 <p class="text-muted my-3">Redatto il {{ $article->created_at->format('d/m/Y') }} da {{ $article->user->name }}</p>
                 <hr>
                 <p>{{ $article->body }}</p>

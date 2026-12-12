@@ -12,6 +12,7 @@
         "php": "^8.3",
         "laravel/fortify": "^1.42",
         "laravel/framework": "^13.17",
+        "laravel/scout": "^11.11",
         "laravel/tinker": "^3.0"
     },
     "require-dev": {

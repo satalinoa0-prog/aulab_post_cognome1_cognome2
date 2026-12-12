@@ -17,7 +17,11 @@
                             <h5 class="card-title">{{ $article->title }}</h5>
                             <p class="card-subtitle">{{ $article->subtitle }}</p>
                             <p class="small text-muted">Categoria:
-                                <a href="{{ route('article.byCategory', $article->category) }}" class="text-capitalize text-muted">{{ $article->category->name }}</a>
+                                @if($article->category)
+                                    <a href="{{ route('article.byCategory', $article->category) }}" class="text-capitalize text-muted">{{ $article->category->name }}</a>
+                                @else
+                                    <span>Nessuna categoria</span>
+                                @endif
                             </p>
                         </div>
                         <div class="card-footer d-flex justify-content-between align-items-center">

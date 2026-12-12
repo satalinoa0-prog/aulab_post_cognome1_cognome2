@@ -23,7 +23,7 @@ class ArticleController extends Controller implements HasMiddleware
      */
     public function index()
     {
-        $articles = Article::orderBy('created_at', 'desc')->get();
+        $articles = Article::where('is_accepted', true)->orderBy('created_at', 'desc')->get();
         return view('article.index', compact('articles'));
     }
 
@@ -55,6 +55,7 @@ class ArticleController extends Controller implements HasMiddleware
             'image' => $request->file('image')->store('images', 'public'),
             'category_id' => $request->category,
             'user_id' => Auth::user()->id,
+            'is_accepted' => NULL,
         ]);
 
         return redirect(route('homepage'))->with('message', 'Articolo creato con successo');
@@ -95,7 +96,7 @@ class ArticleController extends Controller implements HasMiddleware
     // FUNZIONE DELLA FOTO - Filtro per categoria
     public function byCategory(Category $category)
     {
-        $articles = $category->articles()->orderBy('created_at', 'desc')->get();
+        $articles = $category->articles()->where('is_accepted', true)->orderBy('created_at', 'desc')->get();
         return view('article.by-category', compact('category', 'articles'));
     }
 }

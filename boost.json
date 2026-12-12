@@ -13,6 +13,7 @@
         "fortify-development",
         "laravel-best-practices",
         "testing-best-practices",
+        "scout-development",
         "tailwindcss-development"
     ]
 }

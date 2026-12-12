@@ -6,6 +6,23 @@
         </div>
     </div>
 
+    {{-- PAGINA 43 - MESSAGGI --}}
+    @if (session('success'))
+        <div class="container mt-4">
+            <div class="alert alert-success text-center">
+                {{ session('success') }}
+            </div>
+        </div>
+    @endif
+
+    @if (session('alert'))
+        <div class="container mt-4">
+            <div class="alert alert-danger text-center">
+                {{ session('alert') }}
+            </div>
+        </div>
+    @endif
+
     @if (session('message'))
         <div class="container mt-4">
             <div class="alert alert-success text-center">
@@ -22,53 +39,22 @@
                         <div class="card-body p-4 p-md-5">
                             <h2 class="h4 fw-bold text-center mb-1">Bentornato</h2>
                             <p class="text-muted text-center small mb-4">Inserisci le tue credenziali per accedere</p>
-
                             <form action="{{ route('login') }}" method="POST">
                                 @csrf
-
                                 <div class="form-floating mb-3">
-                                    <input
-                                        type="email"
-                                        class="form-control @error('email') is-invalid @enderror"
-                                        id="email"
-                                        name="email"
-                                        placeholder="nome@esempio.it"
-                                        value="{{ old('email') }}"
-                                        required
-                                        autofocus
-                                    >
+                                    <input type="email" class="form-control @error('email') is-invalid @enderror" id="email" name="email" placeholder="nome@esempio.it" value="{{ old('email') }}" required autofocus>
                                     <label for="email">Indirizzo email</label>
-                                    @error('email')
-                                        <div class="invalid-feedback">{{ $message }}</div>
-                                    @enderror
                                 </div>
-
                                 <div class="form-floating mb-4">
-                                    <input
-                                        type="password"
-                                        class="form-control @error('password') is-invalid @enderror"
-                                        id="password"
-                                        name="password"
-                                        placeholder="Password"
-                                        required
-                                    >
+                                    <input type="password" class="form-control @error('password') is-invalid @enderror" id="password" name="password" placeholder="Password" required>
                                     <label for="password">Password</label>
-                                    @error('password')
-                                        <div class="invalid-feedback">{{ $message }}</div>
-                                    @enderror
                                 </div>
-
                                 <div class="d-grid mb-3">
-                                    <button type="submit" class="btn btn-primary btn-lg rounded-3">
-                                        Accedi
-                                    </button>
+                                    <button type="submit" class="btn btn-primary btn-lg rounded-3">Accedi</button>
                                 </div>
-
                                 <p class="text-center text-muted small mb-0">
                                     Non sei registrato?
-                                    <a href="{{ route('register') }}" class="fw-semibold text-decoration-none">
-                                        Registrati
-                                    </a>
+                                    <a href="{{ route('register') }}" class="fw-semibold text-decoration-none">Registrati</a>
                                 </p>
                             </form>
                         </div>
@@ -77,8 +63,7 @@
             </div>
         </div>
     @endguest
-
-    {{-- SEZIONE ARTICOLI --}}
+    @auth
     <div class="container my-5">
         <div class="row justify-content-evenly">
             @foreach ($articles as $article)
@@ -89,7 +74,11 @@
                             <h5 class="card-title">{{ $article->title }}</h5>
                             <p class="card-subtitle">{{ $article->subtitle }}</p>
                             <p class="small text-muted">Categoria:
-                                <a href="{{ route('article.byCategory', $article->category) }}" class="text-capitalize text-muted">{{ $article->category->name }}</a>
+                                @if($article->category)
+                                    <a href="{{ route('article.byCategory', $article->category) }}" class="text-capitalize text-muted">{{ $article->category->name }}</a>
+                                @else
+                                    <span>Nessuna categoria</span>
+                                @endif
                             </p>
                         </div>
                         <div class="card-footer d-flex justify-content-between align-items-center">
@@ -101,4 +90,5 @@
             @endforeach
         </div>
     </div>
+    @endauth
 </x-layout>

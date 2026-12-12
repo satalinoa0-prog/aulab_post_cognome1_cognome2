@@ -13,7 +13,11 @@
                 <img src="{{ Storage::url($article->image) }}" class="img-fluid" alt="Immagine dell'articolo: {{ $article->title }}">
                 <h2 class="text-center">{{ $article->subtitle }}</h2>
                 <p class="text-center">Categoria:
-                    <a href="{{ route('article.byCategory', $article->category) }}" class="text-capitalize fw-bold text-muted">{{ $article->category->name }}</a>
+                    @if($article->category)
+                        <a href="{{ route('article.byCategory', $article->category) }}" class="text-capitalize fw-bold text-muted">{{ $article->category->name }}</a>
+                    @else
+                        <span>Nessuna categoria</span>
+                    @endif
                 </p>
                 <p class="text-muted my-3">Redatto il {{ $article->created_at->format('d/m/Y') }} da {{ $article->user->name }}</p>
                 <hr>

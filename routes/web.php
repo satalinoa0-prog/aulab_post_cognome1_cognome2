@@ -38,9 +38,9 @@ Route::middleware(['auth', 'admin'])->group(function () {
 // PAGINA 52 - GRUPPO REVISOR
 Route::middleware(['auth', 'revisor'])->group(function () {
     Route::get('/revisor/dashboard', [RevisorController::class, 'dashboard'])->name('revisor.dashboard');
-    Route::post('/revisor/accept/{article}', [RevisorController::class, 'acceptArticle'])->name('revisor.acceptArticle');
-    Route::post('/revisor/reject/{article}', [RevisorController::class, 'rejectArticle'])->name('revisor.rejectArticle');
-    Route::post('/revisor/undo/{article}', [RevisorController::class, 'undoArticle'])->name('revisor.undoArticle');
+    Route::patch('/revisor/accept/{article}', [RevisorController::class, 'acceptArticle'])->name('revisor.acceptArticle');
+    Route::patch('/revisor/reject/{article}', [RevisorController::class, 'rejectArticle'])->name('revisor.rejectArticle');
+    Route::patch('/revisor/undo/{article}', [RevisorController::class, 'undoArticle'])->name('revisor.undoArticle');
 });
 
 // PAGINA 50 - GRUPPO WRITER

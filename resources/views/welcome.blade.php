@@ -82,7 +82,7 @@
                             </p>
                         </div>
                         <div class="card-footer d-flex justify-content-between align-items-center">
-                            <p>Redatto il {{ $article->created_at->format('d/m/Y') }} <br> da {{ $article->user->name }}</p>
+                            <p>Redatto il {{ $article->created_at->format('d/m/Y') }} <br> da {{ $article->user->name }} <br> {{ $article->readDuration() }} min di lettura</p>
                             <a href="{{ route('article.show', $article) }}" class="btn btn-outline-secondary">Leggi</a>
                         </div>
                     </div>

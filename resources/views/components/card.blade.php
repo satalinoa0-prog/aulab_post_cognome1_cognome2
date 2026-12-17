@@ -10,7 +10,10 @@
         <p class="card-text">
             <small>Categoria: {{ $category->name ?? $category }}</small><br>
             <small>Autore: {{ $user->name ?? $user }}</small><br>
-            <small>{{ isset($created_at) ? \Carbon\Carbon::parse($created_at)->format('d/m/Y') : '' }}</small>
+            <small>{{ isset($created_at) ? \Carbon\Carbon::parse($created_at)->format('d/m/Y') : '' }}</small><br>
+            @if (isset($article))
+                <small>{{ $article->readDuration() }} min di lettura</small>
+            @endif
         </p>
         @if (isset($article))
             <a href="{{ route('article.show', $article) }}" class="btn btn-primary mt-auto">Leggi l'articolo</a>

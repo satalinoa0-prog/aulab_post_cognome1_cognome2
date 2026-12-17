@@ -26,7 +26,7 @@
                         <span>Nessun tag</span>
                     @endforelse
                 </p>
-                <p class="text-muted my-3">Redatto il {{ $article->created_at->format('d/m/Y') }} da {{ $article->user->name }}</p>
+                <p class="text-muted my-3">Redatto il {{ $article->created_at->format('d/m/Y') }} da {{ $article->user->name }} - {{ $article->readDuration() }} min di lettura</p>
                 <hr>
                 <p>{{ $article->body }}</p>
                 <div class="text-center">

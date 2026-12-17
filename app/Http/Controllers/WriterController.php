@@ -7,6 +7,7 @@ use App\Models\Category;
 use App\Models\Tag;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Str;
 
 class WriterController extends Controller
 {
@@ -18,7 +19,6 @@ class WriterController extends Controller
 
     public function edit(Article $article)
     {
-        // Controlla che l'articolo sia suo!
         if ($article->user_id != Auth::user()->id) {
             return redirect(route('writer.dashboard'))->with('message', 'Non puoi modificare articoli di altri!');
         }
@@ -48,6 +48,7 @@ class WriterController extends Controller
             'body' => $request->body,
             'category_id' => $request->category,
             'is_accepted' => NULL,
+            'slug' => Str::slug($request->title),
         ]);
 
         $article->tags()->sync($request->tags);

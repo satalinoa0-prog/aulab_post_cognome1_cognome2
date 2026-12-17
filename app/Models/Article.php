@@ -18,6 +18,7 @@ class Article extends Model
         'user_id',
         'category_id',
         'is_accepted',
+        'slug',
     ];
 
     public function user()
@@ -41,5 +42,18 @@ class Article extends Model
             'title' => $this->title,
             'subtitle' => $this->subtitle,
         ];
+    }
+
+    public function getRouteKeyName()
+    {
+        return 'slug';
+    }
+
+    public function readDuration()
+    {
+        $totalWords = str_word_count($this->body);
+        $minutes = round($totalWords / 200);
+
+        return $minutes == 0 ? 1 : $minutes;
     }
 }

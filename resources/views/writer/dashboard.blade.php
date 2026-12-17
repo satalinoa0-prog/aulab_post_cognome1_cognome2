@@ -45,7 +45,15 @@
                                     @endforeach
                                 </td>
                                 <td>{{ $article->created_at->format('d/m/Y') }}</td>
-                                <td>{{ $article->is_accepted }}</td>
+                                <td>
+                                    @if ($article->is_accepted === 1 || $article->is_accepted === true)
+                                        <span class="badge bg-success">Accettato</span>
+                                    @elseif ($article->is_accepted === 0 || $article->is_accepted === false)
+                                        <span class="badge bg-danger">Rifiutato</span>
+                                    @else
+                                        <span class="badge bg-warning text-dark">In revisione</span>
+                                    @endif
+                                </td>
                                 <td class="d-flex gap-1">
                                     <a href="{{ route('writer.edit', $article) }}" class="btn btn-dark">Modifica</a>
                                     <form action="{{ route('writer.destroy', $article) }}" method="POST" onsubmit="return confirm('Sei sicuro di voler cancellare questo articolo?')">

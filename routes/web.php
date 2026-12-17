@@ -4,6 +4,7 @@ use App\Http\Controllers\AdminController;
 use App\Http\Controllers\PublicController;
 use App\Http\Controllers\ArticleController;
 use App\Http\Controllers\RevisorController;
+use App\Http\Controllers\WriterController;
 
 Route::get('/', [PublicController::class, 'homepage'])->name('homepage');
 Route::get('/article/index', [ArticleController::class, 'index'])->name('article.index');
@@ -34,15 +35,22 @@ Route::middleware(['auth', 'admin'])->group(function () {
     Route::delete('/admin/delete/category/{category}', [AdminController::class, 'deleteCategory'])->name('admin.deleteCategory');
 });
 
+// PAGINA 52 - GRUPPO REVISOR
+Route::middleware(['auth', 'revisor'])->group(function () {
+    Route::get('/revisor/dashboard', [RevisorController::class, 'dashboard'])->name('revisor.dashboard');
+    Route::post('/revisor/accept/{article}', [RevisorController::class, 'acceptArticle'])->name('revisor.acceptArticle');
+    Route::post('/revisor/reject/{article}', [RevisorController::class, 'rejectArticle'])->name('revisor.rejectArticle');
+    Route::post('/revisor/undo/{article}', [RevisorController::class, 'undoArticle'])->name('revisor.undoArticle');
+});
+
 // PAGINA 50 - GRUPPO WRITER
 Route::middleware(['auth', 'writer'])->group(function () {
     Route::get('/article/create', [ArticleController::class, 'create'])->name('article.create');
     Route::post('/article/store', [ArticleController::class, 'store'])->name('article.store');
-});
 
-// PAGINA 52 - GRUPPO REVISOR
-Route::middleware(['auth', 'revisor'])->group(function () {
-    Route::get('/revisor/dashboard', [RevisorController::class, 'dashboard'])->name('revisor.dashboard');
-    Route::patch('/revisor/accept/{article}', [RevisorController::class, 'acceptArticle'])->name('revisor.acceptArticle');
-    Route::patch('/revisor/reject/{article}', [RevisorController::class, 'rejectArticle'])->name('revisor.rejectArticle');
+    // USER STORY 6 - DASHBOARD REDATTORE
+    Route::get('/writer/dashboard', [WriterController::class, 'dashboard'])->name('writer.dashboard');
+    Route::get('/writer/edit/{article}', [WriterController::class, 'edit'])->name('writer.edit');
+    Route::put('/writer/update/{article}', [WriterController::class, 'update'])->name('writer.update');
+    Route::delete('/writer/delete/{article}', [WriterController::class, 'destroy'])->name('writer.destroy');
 });

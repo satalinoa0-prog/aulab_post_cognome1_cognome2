@@ -60,9 +60,7 @@
                             <tr>
                                 <th scope="row">{{ $tag->id }}</th>
                                 <td>{{ $tag->name }}</td>
-                                <td>
-                                    <a href="{{ route('admin.editTag', $tag) }}" class="btn btn-dark">Aggiorna</a>
-                                </td>
+                                <td><a href="{{ route('admin.editTag', $tag) }}" class="btn btn-dark">Aggiorna</a></td>
                                 <td>
                                     <form action="{{ route('admin.deleteTag', $tag) }}" method="POST">
                                         @csrf
@@ -96,9 +94,7 @@
                             <tr>
                                 <th scope="row">{{ $category->id }}</th>
                                 <td>{{ $category->name }}</td>
-                                <td>
-                                    <a href="{{ route('admin.editCategory', $category) }}" class="btn btn-dark">Aggiorna</a>
-                                </td>
+                                <td><a href="{{ route('admin.editCategory', $category) }}" class="btn btn-dark">Aggiorna</a></td>
                                 <td>
                                     <form action="{{ route('admin.deleteCategory', $category) }}" method="POST">
                                         @csrf

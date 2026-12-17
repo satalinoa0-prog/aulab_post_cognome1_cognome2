@@ -35,4 +35,27 @@
             </div>
         </div>
     </div>
+
+    @if ($relatedArticles->count())
+        <div class="container my-5">
+            <div class="row justify-content-center">
+                <div class="col-12">
+                    <h2 class="text-center mb-4">Articoli correlati</h2>
+                </div>
+                @foreach ($relatedArticles as $relatedArticle)
+                    <div class="col-12 col-md-4 my-3">
+                        <x-card
+                            :title="$relatedArticle->title"
+                            :subtitle="$relatedArticle->subtitle"
+                            :category="$relatedArticle->category"
+                            :image="$relatedArticle->image"
+                            :user="$relatedArticle->user"
+                            :created_at="$relatedArticle->created_at"
+                            :article="$relatedArticle"
+                        />
+                    </div>
+                @endforeach
+            </div>
+        </div>
+    @endif
 </x-layout>

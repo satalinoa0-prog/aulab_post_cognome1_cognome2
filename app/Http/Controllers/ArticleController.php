@@ -59,9 +59,16 @@ class ArticleController extends Controller implements HasMiddleware
         return redirect(route('homepage'))->with('message', 'Articolo creato con successo');
     }
 
-    public function show(Article $article)
+       public function show(Article $article)
     {
-        return view('article.show', compact('article'));
+        $relatedArticles = Article::where('category_id', $article->category_id)
+            ->where('is_accepted', true)
+            ->where('id', '!=', $article->id)
+            ->orderBy('created_at', 'desc')
+            ->take(3)
+            ->get();
+
+        return view('article.show', compact('article', 'relatedArticles'));
     }
 
     public function edit(Article $article)
